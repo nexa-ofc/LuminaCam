@@ -1,0 +1,4 @@
+-keep class org.tensorflow.lite.** { *; }
+-keep class com.google.mediapipe.** { *; }
+-keep class androidx.camera.** { *; }
+-keepattributes Signature,InnerClasses,EnclosingMethod
