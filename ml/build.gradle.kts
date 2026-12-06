@@ -17,7 +17,7 @@ android {
 dependencies {
     api(libs.litert.core)
     api(libs.litert.gpu)
-    api(libs.litert.gpu-api)
+    api(libs.litert.gpuapi)
     api(libs.litert.support)
     api(libs.mediapipe.vision)
     api(libs.zxing.core)

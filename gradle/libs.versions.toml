@@ -34,7 +34,7 @@ camerax-video = { module = "androidx.camera:camera-video", version.ref = "camera
 
 litert-core = { module = "org.tensorflow:tensorflow-lite", version.ref = "litert" }
 litert-gpu = { module = "org.tensorflow:tensorflow-lite-gpu", version.ref = "litert" }
-litert-gpu-api = { module = "org.tensorflow:tensorflow-lite-gpu-api", version.ref = "litert" }
+litert-gpuapi = { module = "org.tensorflow:tensorflow-lite-gpu-api", version.ref = "litert" }
 litert-support = { module = "org.tensorflow:tensorflow-lite-support", version = "0.4.4" }
 mediapipe-vision = { module = "com.google.mediapipe:tasks-vision", version.ref = "mediapipe" }
 

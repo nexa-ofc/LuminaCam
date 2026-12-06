@@ -269,7 +269,7 @@ class FlagshipCameraSessionManager(private val context: Context) {
                     }
 
                     override fun onError(exception: ImageCaptureException) {
-                        deferred.completeExceptionally(exception)
+                        deferred.cancel(exception)
                     }
                 }
             )
