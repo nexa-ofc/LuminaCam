@@ -30,7 +30,7 @@ class HdrPlusBurstProcessor {
         val width = baseBmp.width
         val height = baseBmp.height
         val basePixels = IntArray(width * height)
-        baseBmp.getPixels(basePixels, 0, width, 0, width, height)
+        baseBmp.getPixels(basePixels, 0, width, 0, 0, width, height)
 
         val accumR = FloatArray(width * height)
         val accumG = FloatArray(width * height)
@@ -52,7 +52,7 @@ class HdrPlusBurstProcessor {
         for (fIdx in bitmaps.indices) {
             if (fIdx == baseIndex) continue
             val altPixels = IntArray(width * height)
-            bitmaps[fIdx].getPixels(altPixels, 0, width, 0, width, height)
+            bitmaps[fIdx].getPixels(altPixels, 0, width, 0, 0, width, height)
 
             for (ty in 0 until height step tileSize) {
                 for (tx in 0 until width step tileSize) {

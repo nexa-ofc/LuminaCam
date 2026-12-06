@@ -54,8 +54,9 @@ class SemanticDepthAndQrAnalyzer(private val context: Context) {
             )
             val opts = Interpreter.Options().apply {
                 runCatching {
-                    depthGpuDelegate = GpuDelegate()
-                    addDelegate(depthGpuDelegate)
+                    val delegate = GpuDelegate()
+                    depthGpuDelegate = delegate
+                    addDelegate(delegate)
                 }.onFailure { setNumThreads(4) }
             }
             depthInterpreter = Interpreter(mapped, opts)

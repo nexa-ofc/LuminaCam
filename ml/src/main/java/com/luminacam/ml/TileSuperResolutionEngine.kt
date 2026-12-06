@@ -33,8 +33,9 @@ class TileSuperResolutionEngine(
             val options = Interpreter.Options().apply {
                 val compatList = CompatibilityList()
                 if (compatList.isDelegateSupportedOnThisDevice) {
-                    gpuDelegate = GpuDelegate(compatList.bestOptionsForThisDevice)
-                    addDelegate(gpuDelegate)
+                    val delegate = GpuDelegate(compatList.bestOptionsForThisDevice)
+                    gpuDelegate = delegate
+                    addDelegate(delegate)
                 } else {
                     setNumThreads(4)
                     setUseXNNPACK(true)
