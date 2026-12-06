@@ -8,6 +8,8 @@ import androidx.annotation.OptIn
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.audio.SonicAudioProcessor
+import androidx.media3.common.Effect
+import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.effect.Presentation
 import androidx.media3.effect.SpeedChangeEffect
@@ -93,14 +95,14 @@ class Media3VideoPipeline(private val context: Context) {
     ): Result<File> {
         val deferred = CompletableDeferred<Result<File>>()
 
-        val videoEffects = buildList {
+        val videoEffects = buildList<Effect> {
             add(Presentation.createForHeight(1080))
             if (speedMultiplier != 1.0f) {
                 add(SpeedChangeEffect(speedMultiplier))
             }
         }
 
-        val audioProcessors = buildList {
+        val audioProcessors = buildList<AudioProcessor> {
             if (speedMultiplier != 1.0f) {
                 add(SonicAudioProcessor().apply { setSpeed(speedMultiplier) })
             }
